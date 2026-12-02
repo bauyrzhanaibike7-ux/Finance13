@@ -1,37 +1,39 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finance12</title>
+  <title>Finance13</title>
 
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#2455a4">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="script.js" defer></script>
+  <script src="./chart.umd.min.js"></script>
+  <script src="./script.js" defer></script>
 </head>
 
 <body>
   <main class="panel">
-    <h1>Finance12: учебная компания</h1>
-    <p>Анализ расходов на рекламу (тенге)</p>
+    <h1>Finance13: оқу компаниясы</h1>
+    <p>Жарнама шығындарын талдау (теңге)</p>
 
     <div class="summary">
-      <div>Выручка: <strong id="revenue">—</strong></div>
-      <div>Все расходы: <strong id="totalCost">—</strong></div>
-      <div>Результат: <strong id="profit">—</strong></div>
+      <div>Түсім: <strong id="revenue">—</strong></div>
+      <div>Барлық шығын: <strong id="totalCost">—</strong></div>
+      <div>Қаржылық нәтиже: <strong id="profit">—</strong></div>
     </div>
 
-    <label>Реклама в новом сценарии (₸):
+    <label>Жаңа сценарийдегі жарнама (₸):
       <input id="adsInput" type="number" min="0" value="50000">
     </label>
 
-    <label>Рост выручки (%):
+    <label>Түсім өсімі (%):
       <input id="growthInput" type="number" min="0" max="100" value="0">
     </label>
 
-    <button id="calculateBtn">Сравнить сценарии</button>
+    <button id="calculateBtn">Сценарийлерді салыстыру</button>
 
     <p id="message"></p>
     <p id="breakEvenMessage"></p>
@@ -40,5 +42,16 @@
       <canvas id="financeChart"></canvas>
     </div>
   </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(console.error);
+      });
+    }
+  </script>
 </body>
 </html>
+
+
