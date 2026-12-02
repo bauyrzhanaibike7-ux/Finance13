@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance12</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="panel">
+    <h1>Finance12: учебная компания</h1>
+    <p>Анализ расходов на рекламу (тенге)</p>
+
+    <div class="summary">
+      <div>Выручка: <strong id="revenue">—</strong></div>
+      <div>Все расходы: <strong id="totalCost">—</strong></div>
+      <div>Результат: <strong id="profit">—</strong></div>
+    </div>
+
+    <label>Реклама в новом сценарии (₸):
+      <input id="adsInput" type="number" min="0" value="50000">
+    </label>
+
+    <label>Рост выручки (%):
+      <input id="growthInput" type="number" min="0" max="100" value="0">
+    </label>
+
+    <button id="calculateBtn">Сравнить сценарии</button>
+
+    <p id="message"></p>
+    <p id="breakEvenMessage"></p>
+
+    <div class="chartWrap">
+      <canvas id="financeChart"></canvas>
+    </div>
+  </main>
+</body>
+</html>
